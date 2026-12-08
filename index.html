@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TokoKita</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-gray-400 text-black font-sans antialiased">
+    <header class="bg-indigo-800 shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+        <a class="flex items-center gap-2 text-2xl text-white font-bold">
+          <i class="fa-solid fa-bag-shopping"></i> TokoKita
+        </a>
+        <nav>
+          <ul class="flex items-center gap-6">
+            <li>
+              <a
+                href="#beranda"
+                class="block px-4 py-2 text-white hover:bg-indigo-500 rounded-4xl"
+                >Beranda</a
+              >
+            </li>
+            <li>
+              <a
+                href="#produk"
+                class="block px-4 py-2 text-white hover:bg-indigo-500 rounded-4xl"
+                >Produk</a
+              >
+            </li>
+            <li>
+              <a
+                href="#Kontak"
+                class="block px-4 py-2 text-white hover:bg-indigo-500 rounded-4xl"
+                >Kontak</a
+              >
+            </li>
+            <li id="authContainer">
+              <a
+                href="login.html"
+                class="block px-4 py-2 text-white hover:bg-indigo-500 rounded-4xl"
+                >login</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="beranda"
+        class="scroll-mt-24 bg-indigo-900 text-white py-16 px-4 text-center"
+      >
+        <h1 class="text-4xl font-bold">TokoKita</h1>
+        <p>Toko Online Sederhana</p>
+        <br />
+        <a
+          href="#produk"
+          class="bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-500 transition"
+          >lihat Produk</a
+        >
+      </section>
+
+      <section id="produk" class="py-16 px-4">
+        <h2 class="text-3xl text-center mt-40 mb-7 font-bold text-black">Kategori Produk</h2>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch max-w-7xl mx-auto"
+        >
+          <article
+            class="bg-white rounded-xl shadow-lg p-4 flex flex-col h-full"
+          >
+            <img
+              src="https://i.pinimg.com/736x/60/5b/9b/605b9b41505da295dd5c37630d33cddf.jpg"
+              alt="Smartphone"
+              class="w-full h-80 object-contain rounded-lg"
+            />
+            <span>Kategori: Elektronik</span>
+            <h3 class="text-3xl font-bold">Tecno Camon 40 Pro 5G</h3>
+            <br />
+            <p class="grow">
+              TECNO Camon 40 Pro 5G adalah smartphone kelas menengah yang
+              menawarkan performa cepat, kamera berkualitas, layar AMOLED 144
+              Hz, serta dukungan jaringan 5G untuk penggunaan sehari-hari.
+            </p>
+            <span class="text-indigo-950 font-bold">Harga: Rp 3.700.000</span
+            ><br />
+            <button
+              class="mt-4 bg-indigo-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-600"
+            >
+              Beli Sekarang
+            </button>
+          </article>
+
+          <article
+            class="bg-white rounded-xl shadow-lg p-4 flex flex-col h-full"
+          >
+            <img
+              src="https://i.pinimg.com/736x/4f/f1/50/4ff1504c99f39bc68b36a4cb92498c70.jpg"
+              alt="Smartphone"
+              class="w-full h-80 object-contain rounded-lg"
+            />
+            <span>Kategori: Elektronik</span>
+            <h3 class="text-3xl font-bold">Poco X7 5G</h3>
+            <br />
+            <p class="grow">
+              POCO X7 5G adalah smartphone kelas menengah yang menawarkan
+              performa tinggi dengan prosesor MediaTek Dimensity 7300 Ultra,
+              layar AMOLED 120 Hz beresolusi 1.5K, kamera utama 50 MP dengan
+              OIS, baterai 5.110 mAh yang mendukung pengisian cepat 45 W, serta
+              konektivitas 5G.
+            </p>
+            <span class="text-indigo-950 font-bold">Harga: Rp 3.500.000</span
+            ><br />
+            <button
+              class="mt-4 bg-indigo-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-600"
+            >
+              Beli Sekarang
+            </button>
+          </article>
+
+          <article
+            class="bg-white rounded-xl shadow-lg p-4 flex flex-col h-full"
+          >
+            <img
+              src="https://i.pinimg.com/736x/44/8d/3c/448d3c62848d41aedb2ffc1778c6c71d.jpg"
+              alt="Smartphone"
+              class="w-full h-80 object-contain rounded-lg"
+            />
+            <span>Kategori: Elektronik</span>
+            <h3 class="text-3xl font-bold">Tecno Pova 7 5G</h3>
+            <br />
+            <p class="grow">
+              TECNO POVA 7 5G adalah smartphone kelas menengah yang berfokus
+              pada performa dan daya tahan baterai. Ponsel ini menggunakan
+              prosesor MediaTek Dimensity 7300 Ultimate, layar IPS LCD 144 Hz,
+              kamera utama 50 MP, baterai 6.000 mAh dengan dukungan pengisian
+              cepat 45 W.
+            </p>
+            <span class="text-indigo-950 font-bold">Harga: Rp2.900.000</span
+            ><br />
+            <button
+              class="mt-4 bg-indigo-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-600"
+            >
+              Beli Sekarang
+            </button>
+          </article>
+
+          <article
+            class="bg-white rounded-xl shadow-lg p-4 flex flex-col h-full"
+          >
+            <img
+              src="https://i.pinimg.com/736x/55/89/94/558994404bce4c128681f3ee616f2e6b.jpg"
+              alt="Smartphone"
+              class="w-full h-80 object-contain rounded-lg"
+            />
+            <span>Kategori: Elektronik</span>
+            <h3 class="text-3xl font-bold">Infinix Note 50 Pro 4G</h3>
+            <br />
+            <p class="grow">
+              Infinix Note 50 Pro 4G adalah smartphone kelas menengah yang
+              menawarkan performa seimbang untuk kebutuhan sehari-hari. Ponsel
+              ini ditenagai prosesor MediaTek Helio G100, menggunakan layar
+              AMOLED 144 Hz, memiliki kamera utama 50 MP dengan OIS, baterai
+              5.200 mAh dengan dukungan pengisian cepat 90 W, serta dilengkapi
+              berbagai fitur AI untuk meningkatkan produktivitas dan pengalaman
+              penggunaan.
+            </p>
+            <br />
+            <span class="text-indigo-950 font-bold">Harga: Rp3.000.000</span
+            ><br />
+            <button
+              class="mt-4 bg-indigo-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-600"
+            >
+              Beli Sekarang
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="Kontak" class="bg-indigo-900 text-white py-8 px-4 mt-10">
+      <p class="text-lg font-bold">TokoKita</p>
+      <p>Nomor WhatsApp: 0123456789</p>
+      <p>IG: TokoKita</p>
+      <br />
+      <hr class="border-white" />
+      <br />
+      <div class="text-center">Copyright &copy; 2026 TokoKita</div>
+    </footer>
+
+    <!-- Script Pemeriksa Session Login & Render Header -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const authContainer = document.getElementById("authContainer");
+        const loginUser = JSON.parse(localStorage.getItem("loginUser"));
+
+        if (loginUser) {
+          // Tampilan setelah login (Nama + Tombol Logout)
+          authContainer.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="text-white font-semibold">
+                <i class="fa-solid fa-user"></i> ${loginUser.name}
+              </span>
+              <button
+                id="logoutBtn"
+                class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-4xl text-sm font-bold transition cursor-pointer">
+                Logout
+              </button>
+            </div>
+          `;
+
+          document
+            .getElementById("logoutBtn")
+            .addEventListener("click", function () {
+              localStorage.removeItem("loginUser");
+              window.location.reload();
+            });
+        }
+      });
+    </script>
+  </body>
+</html>

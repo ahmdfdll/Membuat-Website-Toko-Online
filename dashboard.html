@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard Admin - TokoKita</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+
+<body class="bg-slate-100 font-sans flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col justify-between shrink-0">
+
+    <div>
+
+      <!-- Logo -->
+      <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+
+        <div class="bg-indigo-600 text-white p-2 rounded-lg text-lg flex items-center justify-center w-10 h-10">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+        <div>
+          <h2 class="font-bold text-lg text-white leading-tight">
+            TokoKita
+          </h2>
+
+          <p class="text-xs text-slate-400">
+            Admin Panel
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- MENU -->
+      <nav class="p-4 space-y-1">
+
+        <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+          Menu
+        </p>
+
+
+        <!-- Dashboard -->
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold shadow-md transition"
+        >
+          <i class="fa-solid fa-chart-line w-5 text-center"></i>
+          <span>Dashboard</span>
+        </a>
+
+
+        <!-- Produk -->
+        <a
+          href="#produk"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition"
+        >
+          <i class="fa-solid fa-box w-5 text-center"></i>
+          <span>Produk</span>
+        </a>
+
+
+        <!-- Pesanan -->
+        <a
+          href="#pesanan"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition"
+        >
+          <i class="fa-solid fa-cart-shopping w-5 text-center"></i>
+          <span>Pesanan</span>
+        </a>
+
+
+        <!-- Pelanggan -->
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition"
+        >
+          <i class="fa-solid fa-users w-5 text-center"></i>
+          <span>Pelanggan</span>
+        </a>
+
+
+        <!-- Kategori -->
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition"
+        >
+          <i class="fa-solid fa-layer-group w-5 text-center"></i>
+          <span>Kategori</span>
+        </a>
+
+
+        <!-- Laporan -->
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition"
+        >
+          <i class="fa-solid fa-file-lines w-5 text-center"></i>
+          <span>Laporan</span>
+        </a>
+
+
+        <!-- Pengaturan -->
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition"
+        >
+          <i class="fa-solid fa-gear w-5 text-center"></i>
+          <span>Pengaturan</span>
+        </a>
+
+      </nav>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+    <div class="p-4 border-t border-slate-800">
+
+      <button
+        id="logoutButton"
+        type="button"
+        class="w-full flex items-center justify-center gap-2 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white px-4 py-2.5 rounded-xl font-semibold transition cursor-pointer"
+      >
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        <span>Logout</span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+
+  <!-- KONTEN UTAMA -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm">
+
+      <div class="flex items-center gap-2 text-slate-500 text-sm">
+
+        <span class="font-semibold text-slate-900">
+          Admin Panel
+        </span>
+
+      </div>
+
+
+      <div class="flex items-center gap-6">
+
+        <!-- Notifikasi -->
+        <button class="relative text-slate-500 hover:text-slate-700 transition">
+
+          <i class="fa-solid fa-bell text-xl"></i>
+
+          <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+            3
+          </span>
+
+        </button>
+
+
+        <!-- PROFIL -->
+        <div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+
+          <img
+            id="userAvatarImg"
+            class="w-9 h-9 rounded-full shadow-sm hidden"
+            alt="Avatar"
+          />
+
+          <div
+            class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm"
+            id="userAvatar"
+          >
+            A
+          </div>
+
+
+          <div class="hidden sm:block text-left">
+
+            <div class="flex items-center gap-1.5">
+
+              <p
+                id="userName"
+                class="text-sm font-bold text-slate-800 leading-none"
+              >
+                Admin Utama
+              </p>
+
+              <span
+                class="inline-block w-2 h-2 bg-emerald-500 rounded-full"
+                title="Online"
+              ></span>
+
+            </div>
+
+
+            <p
+              id="userEmail"
+              class="text-xs text-slate-500 mt-1"
+            >
+              admin@tokokita.com
+            </p>
+
+
+            <div class="flex items-center gap-2 mt-0.5">
+
+              <span
+                id="userRole"
+                class="text-xs text-slate-400 capitalize"
+              >
+                Administrator
+              </span>
+
+              <span
+                class="text-[10px] bg-emerald-100 text-emerald-600 px-1.5 py-0.5 rounded-md font-semibold"
+              >
+                Online
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <button
+            class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition"
+          >
+            Profil
+          </button>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+    <main class="flex-1 p-6 lg:p-8 overflow-y-auto space-y-8">
+
+
+      <!-- JUDUL -->
+      <div>
+
+        <h1 class="text-2xl lg:text-3xl font-bold text-slate-900">
+          Dashboard
+        </h1>
+
+        <p class="text-slate-500 text-sm mt-1">
+          Selamat datang kembali,
+          <span id="welcomeName">Admin</span>!
+        </p>
+
+      </div>
+
+
+
+      <!-- CARD STATISTIK -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+
+
+        <!-- TOTAL PRODUK -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between min-w-0">
+
+          <div>
+
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Total Produk
+            </p>
+
+            <h3
+              id="totalProduk"
+              class="text-xl xl:text-2xl font-bold text-slate-900 mt-2 truncate"
+            >
+              0
+            </h3>
+
+          </div>
+
+          <p class="text-xs text-indigo-600 font-medium mt-4">
+            Produk tersedia
+          </p>
+
+        </div>
+
+
+
+        <!-- TOTAL PESANAN -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between min-w-0">
+
+          <div>
+
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Total Pesanan
+            </p>
+
+            <h3 class="text-xl xl:text-2xl font-bold text-slate-900 mt-2 truncate">
+              32
+            </h3>
+
+          </div>
+
+          <p class="text-xs text-emerald-600 font-medium mt-4">
+            Pesanan bulan ini
+          </p>
+
+        </div>
+
+
+
+        <!-- TOTAL PELANGGAN -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between min-w-0">
+
+          <div>
+
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Total Pelanggan
+            </p>
+
+            <h3 class="text-xl xl:text-2xl font-bold text-slate-900 mt-2 truncate">
+              250
+            </h3>
+
+          </div>
+
+          <p class="text-xs text-indigo-600 font-medium mt-4">
+            Pelanggan terdaftar
+          </p>
+
+        </div>
+
+
+
+        <!-- PENDAPATAN -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between min-w-0">
+
+          <div>
+
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Total Pendapatan
+            </p>
+
+            <h3
+              class="text-lg xl:text-xl font-bold text-slate-900 mt-2 whitespace-nowrap overflow-hidden text-ellipsis"
+            >
+              Rp 12.500.000
+            </h3>
+
+          </div>
+
+          <p class="text-xs text-amber-600 font-medium mt-4">
+            Pendapatan bulan ini
+          </p>
+
+        </div>
+
+
+
+        <!-- HAMPIR HABIS -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between min-w-0">
+
+          <div>
+
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Produk Hampir Habis
+            </p>
+
+            <h3
+              id="produkHampirHabis"
+              class="text-xl xl:text-2xl font-bold text-slate-900 mt-2 truncate"
+            >
+              0
+            </h3>
+
+          </div>
+
+          <p class="text-xs text-red-500 font-medium mt-4">
+            Perlu segera restock
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ============================= -->
+      <!-- BAGIAN PRODUK -->
+      <!-- ============================= -->
+
+      <div
+        id="produk"
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+      >
+
+        <!-- HEADER PRODUK -->
+        <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+          <div>
+
+            <h2 class="text-lg font-bold text-slate-900">
+              Data Produk
+            </h2>
+
+            <p class="text-xs text-slate-500">
+              Daftar produk yang tersedia
+            </p>
+
+          </div>
+
+
+          <!-- SEARCH PRODUK -->
+          <div class="relative w-full sm:w-64">
+
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"
+            ></i>
+
+            <input
+              type="text"
+              id="searchProduct"
+              placeholder="Cari produk..."
+              class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+            />
+
+          </div>
+
+        </div>
+
+
+
+        <!-- TABEL PRODUK -->
+        <div class="overflow-x-auto">
+
+          <table class="w-full text-left text-sm text-slate-600">
+
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase text-xs">
+
+              <tr>
+
+                <th class="px-6 py-3 font-semibold">
+                  ID
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Product Name
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Category
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Price
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Stock
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Status
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <!-- DATA AKAN MASUK DARI JAVASCRIPT -->
+            <tbody
+              id="productTableBody"
+              class="divide-y divide-slate-100"
+            >
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ============================= -->
+      <!-- DATA PESANAN -->
+      <!-- ============================= -->
+
+      <div
+        id="pesanan"
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+      >
+
+        <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+          <div>
+
+            <h2 class="text-lg font-bold text-slate-900">
+              Data Pesanan
+            </h2>
+
+            <p class="text-xs text-slate-500">
+              Daftar pesanan terbaru yang masuk
+            </p>
+
+          </div>
+
+
+          <div class="relative w-full sm:w-64">
+
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+
+            <input
+              type="text"
+              id="searchOrder"
+              placeholder="Cari pesanan atau nama..."
+              class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+            />
+
+          </div>
+
+        </div>
+
+
+
+        <div class="overflow-x-auto">
+
+          <table class="w-full text-left text-sm text-slate-600">
+
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase text-xs">
+
+              <tr>
+
+                <th class="px-6 py-3 font-semibold">
+                  No
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  ID Pesanan
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Pelanggan
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Total
+                </th>
+
+                <th class="px-6 py-3 font-semibold">
+                  Status
+                </th>
+
+                <th class="px-6 py-3 font-semibold text-center">
+                  Aksi
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody
+              id="orderTableBody"
+              class="divide-y divide-slate-100"
+            >
+
+              <tr class="hover:bg-slate-50/80 transition">
+
+                <td class="px-6 py-4 font-medium">
+                  1
+                </td>
+
+                <td class="px-6 py-4 font-bold text-slate-900">
+                  #TCN001
+                </td>
+
+                <td class="px-6 py-4">
+                  Budi
+                </td>
+
+                <td class="px-6 py-4 font-semibold text-slate-800">
+                  Rp3.700.000
+                </td>
+
+                <td class="px-6 py-4">
+
+                  <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">
+                    Selesai
+                  </span>
+
+                </td>
+
+                <td class="px-6 py-4 text-center">
+
+                  <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-bold rounded-lg transition">
+                    Detail
+                  </button>
+
+                </td>
+
+              </tr>
+
+
+
+              <tr class="hover:bg-slate-50/80 transition">
+
+                <td class="px-6 py-4 font-medium">
+                  2
+                </td>
+
+                <td class="px-6 py-4 font-bold text-slate-900">
+                  #INF002
+                </td>
+
+                <td class="px-6 py-4">
+                  Budi
+                </td>
+
+                <td class="px-6 py-4 font-semibold text-slate-800">
+                  Rp3.000.000
+                </td>
+
+                <td class="px-6 py-4">
+
+                  <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">
+                    Diproses
+                  </span>
+
+                </td>
+
+                <td class="px-6 py-4 text-center">
+
+                  <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-bold rounded-lg transition">
+                    Detail
+                  </button>
+
+                </td>
+
+              </tr>
+
+
+
+              <tr class="hover:bg-slate-50/80 transition">
+
+                <td class="px-6 py-4 font-medium">
+                  3
+                </td>
+
+                <td class="px-6 py-4 font-bold text-slate-900">
+                  #POC003
+                </td>
+
+                <td class="px-6 py-4">
+                  Siti
+                </td>
+
+                <td class="px-6 py-4 font-semibold text-slate-800">
+                  Rp3.500.000
+                </td>
+
+                <td class="px-6 py-4">
+
+                  <span class="px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">
+                    Pending
+                  </span>
+
+                </td>
+
+                <td class="px-6 py-4 text-center">
+
+                  <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-bold rounded-lg transition">
+                    Detail
+                  </button>
+
+                </td>
+
+              </tr>
+
+
+
+              <tr class="hover:bg-slate-50/80 transition">
+
+                <td class="px-6 py-4 font-medium">
+                  4
+                </td>
+
+                <td class="px-6 py-4 font-bold text-slate-900">
+                  #TPV004
+                </td>
+
+                <td class="px-6 py-4">
+                  Siti
+                </td>
+
+                <td class="px-6 py-4 font-semibold text-slate-800">
+                  Rp2.900.000
+                </td>
+
+                <td class="px-6 py-4">
+
+                  <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">
+                    Selesai
+                  </span>
+
+                </td>
+
+                <td class="px-6 py-4 text-center">
+
+                  <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-bold rounded-lg transition">
+                    Detail
+                  </button>
+
+                </td>
+
+              </tr>
+
+
+
+              <tr class="hover:bg-slate-50/80 transition">
+
+                <td class="px-6 py-4 font-medium">
+                  5
+                </td>
+
+                <td class="px-6 py-4 font-bold text-slate-900">
+                  #TCN001
+                </td>
+
+                <td class="px-6 py-4">
+                  Budi
+                </td>
+
+                <td class="px-6 py-4 font-semibold text-slate-800">
+                  Rp3.700.000
+                </td>
+
+                <td class="px-6 py-4">
+
+                  <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">
+                    Diproses
+                  </span>
+
+                </td>
+
+                <td class="px-6 py-4 text-center">
+
+                  <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-bold rounded-lg transition">
+                    Detail
+                  </button>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ============================= -->
+      <!-- PRODUK HAMPIR HABIS + AKTIVITAS -->
+      <!-- ============================= -->
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+
+        <!-- PRODUK HAMPIR HABIS -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+
+          <h2 class="text-lg font-bold text-slate-900 mb-1">
+            Produk Hampir Habis
+          </h2>
+
+          <p class="text-xs text-slate-500 mb-4">
+            Produk dengan stok kurang dari 10 unit
+          </p>
+
+
+          <ul
+            id="lowStockList"
+            class="space-y-3"
+          >
+          </ul>
+
+        </div>
+
+
+
+        <!-- AKTIVITAS -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+
+          <h2 class="text-lg font-bold text-slate-900 mb-1">
+            Aktivitas Terbaru
+          </h2>
+
+          <p class="text-xs text-slate-500 mb-4">
+            Aktivitas sistem & pembaruan terkini
+          </p>
+
+
+          <ul class="space-y-3 text-sm text-slate-600">
+
+            <li class="flex items-center gap-3">
+
+              <i class="fa-solid fa-circle-check text-emerald-500"></i>
+
+              <span>
+                Pesanan <strong>#TCN001</strong> telah selesai
+              </span>
+
+            </li>
+
+
+            <li class="flex items-center gap-3">
+
+              <i class="fa-solid fa-circle-check text-indigo-500"></i>
+
+              <span>
+                Produk <strong>Tecno Camon 40 Pro 5G</strong> ditambahkan
+              </span>
+
+            </li>
+
+
+            <li class="flex items-center gap-3">
+
+              <i class="fa-solid fa-circle-check text-indigo-500"></i>
+
+              <span>
+                Pelanggan baru terdaftar
+              </span>
+
+            </li>
+
+
+            <li class="flex items-center gap-3">
+
+              <i class="fa-solid fa-circle-check text-amber-500"></i>
+
+              <span>
+                Pesanan <strong>#TPV004</strong> sedang diproses
+              </span>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 p-4 text-center text-xs text-slate-500">
+
+      &copy; 2026 TokoKita. Semua Hak Dilindungi.
+
+    </footer>
+
+  </div>
+
+
+
+  <!-- JAVASCRIPT -->
+
+  <!-- Data produk -->
+  <script src="js/produk.js"></script>
+
+  <!-- Logic dashboard -->
+  <script src="js/dashbard.js"></script>
+
+</body>
+</html>
